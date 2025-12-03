@@ -1,0 +1,1 @@
+// Define Auth interfaces here
