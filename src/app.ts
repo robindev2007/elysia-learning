@@ -1,26 +1,10 @@
 // app.ts
 import openapi from "@elysiajs/openapi";
 import Elysia from "elysia";
+import { errorHandler } from "./middleware/error.middleware";
 import routes from "./routes";
 
 const app = new Elysia();
-
-app.onError(({ code, error, status, set }) => {
-  // ---- custom messages ----
-  if (code === "NOT_FOUND") return status(404, "🚧 Oops, route not found!");
-  if (code === "VALIDATION")
-    // `error` is a ValidationError – you can inspect details
-    return status(400, error.message);
-  // ---- generic fallback ----
-  // `error` is the original thrown value
-  console.error("Unhandled error:", error);
-  return status(500, {
-    error,
-    code,
-    status,
-    set,
-  });
-});
 
 app.use(
   openapi({
@@ -42,7 +26,15 @@ app.onError(({ error, code }) => {
   };
 });
 
-app.get("/", () => "Hello World!");
+app.get("/", () => {
+  const a = {};
+
+  throw new Error("Test Error");
+
+  return a;
+});
+
 app.use(routes);
+app.use(errorHandler);
 
 export default app;

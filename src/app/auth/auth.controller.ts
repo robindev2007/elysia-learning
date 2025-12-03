@@ -1,3 +1,5 @@
-import httpStatus from 'http-status';
+const signUp = async () => {};
 
-export const AuthController = {};
+export const AuthController = {
+  signUp,
+};

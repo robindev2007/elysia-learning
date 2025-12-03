@@ -1,4 +1,5 @@
 // routes/index.ts
+import { AuthRoutes } from "@/app/auth/auth.route";
 import { Elysia } from "elysia";
 import { UsersRoutes } from "../app/users/users.route";
 
@@ -8,6 +9,10 @@ const routeModules = [
   {
     path: "/users",
     route: UsersRoutes,
+  },
+  {
+    path: "/auth",
+    route: AuthRoutes,
   },
 ];
 

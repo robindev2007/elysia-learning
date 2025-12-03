@@ -4,7 +4,7 @@ import { UsersController } from "./users.controller";
 
 const router = new Elysia();
 
-router.get("/", UsersController.getAllUsers);
+router.get("/", UsersController.getAllUsers, {});
 router.post("/list", () => UsersController.createUser);
 
 export const UsersRoutes = router;
