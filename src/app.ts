@@ -1,48 +1,52 @@
 // app.ts
-import openapi from "@elysiajs/openapi";
-import Elysia from "elysia";
+import compression from "compression";
+import cookieParser from "cookie-parser";
+import express from "express";
+import env from "./config/env";
+import { attachUser } from "./middleware/auth.middleware";
+import errorMiddleware from "./middleware/error.middleware";
+import fancyLogger from "./middleware/logger.middleware";
 import routes from "./routes";
 
-const app = new Elysia();
+const app = express();
 
-app.onError(({ code, error, status, set }) => {
-  // ---- custom messages ----
-  if (code === "NOT_FOUND") return status(404, "🚧 Oops, route not found!");
-  if (code === "VALIDATION")
-    // `error` is a ValidationError – you can inspect details
-    return status(400, error.message);
-  // ---- generic fallback ----
-  // `error` is the original thrown value
-  console.error("Unhandled error:", error);
-  return status(500, {
-    error,
-    code,
-    status,
-    set,
-  });
-});
-
+// 1. Compression (first for best performance)
 app.use(
-  openapi({
-    provider: "scalar",
-    documentation: {
-      openapi: "3.0.0",
-      info: {
-        title: "LIPBROW_LASH API",
-        version: "1.0.0",
-      },
+  compression({
+    level: 6, // Compression level (0-9)
+    threshold: 1024, // Only compress responses > 1KB
+    filter: (req, res) => {
+      if (req.headers["x-no-compression"]) {
+        return false;
+      }
+      return compression.filter(req, res);
     },
   })
 );
 
-app.onError(({ error, code }) => {
-  return {
-    message: "Something went wrong!",
-    error,
-  };
-});
+// 2. Parsers (reduced limits for better performance)
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+app.use(cookieParser());
 
-app.get("/", () => "Hello World!");
-app.use(routes);
+// 3. Logger (only in development)
+if (env.NODE_ENV === "development") {
+  app.use(fancyLogger({ logBody: true }));
+}
+
+// 4. Global middleware to attach user data if token exists (optional)
+app.use(attachUser);
+
+// 5. Routes
+app.get("/", async (req, res) => {
+  res.json({
+    status: "success",
+    message: "Welcome to the LIPBROW_LASH API",
+  });
+});
+app.use("/api/v1", routes);
+
+// 6. Error handler (always last)
+app.use(errorMiddleware);
 
 export default app;

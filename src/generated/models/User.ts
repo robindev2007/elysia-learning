@@ -20,74 +20,92 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
 
-export type UserAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type UserSumAggregateOutputType = {
-  id: number | null
-}
-
 export type UserMinAggregateOutputType = {
-  id: number | null
-  email: string | null
+  id: string | null
   name: string | null
+  email: string | null
+  profile: string | null
+  location: string | null
+  role: $Enums.USER_ROLE_ENUM | null
+  passwordHashed: string | null
+  isAgreeWithTerms: boolean | null
+  isAccountVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
-  id: number | null
-  email: string | null
+  id: string | null
   name: string | null
+  email: string | null
+  profile: string | null
+  location: string | null
+  role: $Enums.USER_ROLE_ENUM | null
+  passwordHashed: string | null
+  isAgreeWithTerms: boolean | null
+  isAccountVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
   id: number
-  email: number
   name: number
+  email: number
+  profile: number
+  location: number
+  role: number
+  passwordHashed: number
+  isAgreeWithTerms: number
+  isAccountVerified: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
-export type UserAvgAggregateInputType = {
-  id?: true
-}
-
-export type UserSumAggregateInputType = {
-  id?: true
-}
-
 export type UserMinAggregateInputType = {
   id?: true
-  email?: true
   name?: true
+  email?: true
+  profile?: true
+  location?: true
+  role?: true
+  passwordHashed?: true
+  isAgreeWithTerms?: true
+  isAccountVerified?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type UserMaxAggregateInputType = {
   id?: true
-  email?: true
   name?: true
+  email?: true
+  profile?: true
+  location?: true
+  role?: true
+  passwordHashed?: true
+  isAgreeWithTerms?: true
+  isAccountVerified?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type UserCountAggregateInputType = {
   id?: true
-  email?: true
   name?: true
+  email?: true
+  profile?: true
+  location?: true
+  role?: true
+  passwordHashed?: true
+  isAgreeWithTerms?: true
+  isAccountVerified?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -131,18 +149,6 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: UserAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: UserSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -173,21 +179,23 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
-  _avg?: UserAvgAggregateInputType
-  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
 
 export type UserGroupByOutputType = {
-  id: number
+  id: string
+  name: string
   email: string
-  name: string | null
+  profile: string | null
+  location: string
+  role: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms: boolean
+  isAccountVerified: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -211,139 +219,234 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  id?: Prisma.IntFilter<"User"> | number
+  id?: Prisma.StringFilter<"User"> | string
+  name?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  name?: Prisma.StringNullableFilter<"User"> | string | null
+  profile?: Prisma.StringNullableFilter<"User"> | string | null
+  location?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFilter<"User"> | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFilter<"User"> | string
+  isAgreeWithTerms?: Prisma.BoolFilter<"User"> | boolean
+  isAccountVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  expiredTokens?: Prisma.ExpiredTokensListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  passwordHashed?: Prisma.SortOrder
+  isAgreeWithTerms?: Prisma.SortOrder
+  isAccountVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  expiredTokens?: Prisma.ExpiredTokensOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   email?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  name?: Prisma.StringNullableFilter<"User"> | string | null
+  name?: Prisma.StringFilter<"User"> | string
+  profile?: Prisma.StringNullableFilter<"User"> | string | null
+  location?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFilter<"User"> | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFilter<"User"> | string
+  isAgreeWithTerms?: Prisma.BoolFilter<"User"> | boolean
+  isAccountVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  expiredTokens?: Prisma.ExpiredTokensListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  name?: Prisma.SortOrderInput | Prisma.SortOrder
+  profile?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  passwordHashed?: Prisma.SortOrder
+  isAgreeWithTerms?: Prisma.SortOrder
+  isAccountVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
-  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
-  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"User"> | number
+  id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  name?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profile?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  location?: Prisma.StringWithAggregatesFilter<"User"> | string
+  role?: Prisma.EnumUSER_ROLE_ENUMWithAggregatesFilter<"User"> | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringWithAggregatesFilter<"User"> | string
+  isAgreeWithTerms?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  isAccountVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
 export type UserCreateInput = {
+  id?: string
+  name: string
   email: string
-  name?: string | null
+  profile?: string | null
+  location: string
+  role?: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiredTokens?: Prisma.ExpiredTokensCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
-  id?: number
+  id?: string
+  name: string
   email: string
-  name?: string | null
+  profile?: string | null
+  location: string
+  role?: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiredTokens?: Prisma.ExpiredTokensUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiredTokens?: Prisma.ExpiredTokensUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiredTokens?: Prisma.ExpiredTokensUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
-  id?: number
+  id?: string
+  name: string
   email: string
-  name?: string | null
+  profile?: string | null
+  location: string
+  role?: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type UserUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  profile?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  passwordHashed?: Prisma.SortOrder
+  isAgreeWithTerms?: Prisma.SortOrder
+  isAccountVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-}
-
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  profile?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  passwordHashed?: Prisma.SortOrder
+  isAgreeWithTerms?: Prisma.SortOrder
+  isAccountVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  profile?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  passwordHashed?: Prisma.SortOrder
+  isAgreeWithTerms?: Prisma.SortOrder
+  isAccountVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -354,61 +457,216 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type EnumUSER_ROLE_ENUMFieldUpdateOperationsInput = {
+  set?: $Enums.USER_ROLE_ENUM
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type UserCreateNestedOneWithoutExpiredTokensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExpiredTokensInput, Prisma.UserUncheckedCreateWithoutExpiredTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExpiredTokensInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserUpdateOneRequiredWithoutExpiredTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExpiredTokensInput, Prisma.UserUncheckedCreateWithoutExpiredTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExpiredTokensInput
+  upsert?: Prisma.UserUpsertWithoutExpiredTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExpiredTokensInput, Prisma.UserUpdateWithoutExpiredTokensInput>, Prisma.UserUncheckedUpdateWithoutExpiredTokensInput>
+}
+
+export type UserCreateWithoutExpiredTokensInput = {
+  id?: string
+  name: string
+  email: string
+  profile?: string | null
+  location: string
+  role?: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserUncheckedCreateWithoutExpiredTokensInput = {
+  id?: string
+  name: string
+  email: string
+  profile?: string | null
+  location: string
+  role?: $Enums.USER_ROLE_ENUM
+  passwordHashed: string
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserCreateOrConnectWithoutExpiredTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExpiredTokensInput, Prisma.UserUncheckedCreateWithoutExpiredTokensInput>
+}
+
+export type UserUpsertWithoutExpiredTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExpiredTokensInput, Prisma.UserUncheckedUpdateWithoutExpiredTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExpiredTokensInput, Prisma.UserUncheckedCreateWithoutExpiredTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExpiredTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExpiredTokensInput, Prisma.UserUncheckedUpdateWithoutExpiredTokensInput>
+}
+
+export type UserUpdateWithoutExpiredTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserUncheckedUpdateWithoutExpiredTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
+  passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
+  isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAccountVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  expiredTokens: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  expiredTokens?: boolean | UserCountOutputTypeCountExpiredTokensArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExpiredTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExpiredTokensWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  email?: boolean
   name?: boolean
+  email?: boolean
+  profile?: boolean
+  location?: boolean
+  role?: boolean
+  passwordHashed?: boolean
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  expiredTokens?: boolean | Prisma.User$expiredTokensArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  email?: boolean
   name?: boolean
+  email?: boolean
+  profile?: boolean
+  location?: boolean
+  role?: boolean
+  passwordHashed?: boolean
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  email?: boolean
   name?: boolean
+  email?: boolean
+  profile?: boolean
+  location?: boolean
+  role?: boolean
+  passwordHashed?: boolean
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
-  email?: boolean
   name?: boolean
+  email?: boolean
+  profile?: boolean
+  location?: boolean
+  role?: boolean
+  passwordHashed?: boolean
+  isAgreeWithTerms?: boolean
+  isAccountVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "profile" | "location" | "role" | "passwordHashed" | "isAgreeWithTerms" | "isAccountVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  expiredTokens?: boolean | Prisma.User$expiredTokensArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    expiredTokens: Prisma.$ExpiredTokensPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
+    name: string
     email: string
-    name: string | null
+    profile: string | null
+    location: string
+    role: $Enums.USER_ROLE_ENUM
+    passwordHashed: string
+    isAgreeWithTerms: boolean
+    isAccountVerified: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -805,6 +1063,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  expiredTokens<T extends Prisma.User$expiredTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expiredTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpiredTokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -834,9 +1093,15 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
-  readonly id: Prisma.FieldRef<"User", 'Int'>
-  readonly email: Prisma.FieldRef<"User", 'String'>
+  readonly id: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
+  readonly email: Prisma.FieldRef<"User", 'String'>
+  readonly profile: Prisma.FieldRef<"User", 'String'>
+  readonly location: Prisma.FieldRef<"User", 'String'>
+  readonly role: Prisma.FieldRef<"User", 'USER_ROLE_ENUM'>
+  readonly passwordHashed: Prisma.FieldRef<"User", 'String'>
+  readonly isAgreeWithTerms: Prisma.FieldRef<"User", 'Boolean'>
+  readonly isAccountVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -856,6 +1121,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -874,6 +1143,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -891,6 +1164,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -940,6 +1217,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -988,6 +1269,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which Users to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1030,6 +1315,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to create a User.
    */
@@ -1078,6 +1367,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1145,6 +1438,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The filter to search for the User to update in case it exists.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1171,6 +1468,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1191,6 +1492,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.expiredTokens
+ */
+export type User$expiredTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExpiredTokens
+   */
+  select?: Prisma.ExpiredTokensSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExpiredTokens
+   */
+  omit?: Prisma.ExpiredTokensOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExpiredTokensInclude<ExtArgs> | null
+  where?: Prisma.ExpiredTokensWhereInput
+  orderBy?: Prisma.ExpiredTokensOrderByWithRelationInput | Prisma.ExpiredTokensOrderByWithRelationInput[]
+  cursor?: Prisma.ExpiredTokensWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExpiredTokensScalarFieldEnum | Prisma.ExpiredTokensScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1202,4 +1527,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

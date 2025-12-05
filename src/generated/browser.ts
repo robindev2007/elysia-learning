@@ -22,3 +22,13 @@ export * from './enums.ts';
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model OTP
+ * 
+ */
+export type OTP = Prisma.OTPModel
+/**
+ * Model ExpiredTokens
+ * 
+ */
+export type ExpiredTokens = Prisma.ExpiredTokensModel

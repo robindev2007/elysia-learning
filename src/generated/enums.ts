@@ -9,7 +9,17 @@
 * 🟢 You can import this file directly.
 */
 
+export const TokenTypeEnum = {
+  ACCESS: 'ACCESS',
+  REFRESH: 'REFRESH'
+} as const
+
+export type TokenTypeEnum = (typeof TokenTypeEnum)[keyof typeof TokenTypeEnum]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const USER_ROLE_ENUM = {
+  USER: 'USER',
+  SUPER_ADMIN: 'SUPER_ADMIN'
+} as const
+
+export type USER_ROLE_ENUM = (typeof USER_ROLE_ENUM)[keyof typeof USER_ROLE_ENUM]

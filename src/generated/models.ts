@@ -9,4 +9,6 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.ts'
+export type * from './models/OTP.ts'
+export type * from './models/ExpiredTokens.ts'
 export type * from './commonInputTypes.ts'

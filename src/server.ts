@@ -3,6 +3,7 @@ import os from "os";
 import app from "./app";
 import env from "./config/env";
 import { logger } from "./utils/logger";
+import { startTokenCleanupJob } from "./utils/tokenCleanup";
 
 const port = env.PORT || 5000;
 
@@ -20,11 +21,11 @@ const getLocalIp = (): string => {
   return "127.0.0.1";
 };
 
-export const startUpLogger = () => {
+export const startUpLogger = async () => {
   const localIp = getLocalIp();
-  logger.info(`\n🚀 Starting Project...\n`);
+  logger.info(`🚀 Starting Project...\n`);
   logger.info(`📝 Project Name   : ${env.PROJECT_NAME || "N/A"}`);
-  logger.info(`💻 Local URL      : http://${localIp}:${port}`);
+  logger.info(`💻 Local URL      : http://localhost:${port}`);
   logger.info(`🌍 Server URL     : http://${localIp}:${port}`);
   logger.info(`📚 OpenApi Dock   : http://${localIp}:${port}/openapi`);
   logger.success(`✅ Server Status  : ONLINE`);
@@ -37,12 +38,20 @@ async function main() {
     startUpLogger();
   });
 
+  // Start token cleanup job
+  const cleanupJob = startTokenCleanupJob();
+
   const exitHandler = () => {
-    // if (server) {
-    //   server.(() => {
-    //     logger.error("Server closed!");
-    //   });
-    // }
+    if (server) {
+      server.close(() => {
+        logger.error("Server closed!");
+      });
+    }
+    // Stop cron job
+    if (cleanupJob) {
+      cleanupJob.stop();
+      logger.info("🧹 Cleanup job stopped");
+    }
     process.exit(1);
   };
 

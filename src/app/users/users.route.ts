@@ -1,8 +1,8 @@
 // app/users/users.route.ts
-import { Elysia } from "elysia";
+import express from "express";
 import { UsersController } from "./users.controller";
 
-const router = new Elysia();
+const router = express();
 
 router.get("/", UsersController.getAllUsers);
 router.post("/list", () => UsersController.createUser);

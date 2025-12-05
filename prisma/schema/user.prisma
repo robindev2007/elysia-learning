@@ -1,15 +1,72 @@
 model User {
-    id    String @id @default(cuid())
-    email String @unique
-    name  String
+    id String @id @default(cuid())
 
-    location          String? @default("")
-    profile           String? @default("")
-    isAccountVerified Boolean @default(false)
+    name     String
+    email    String  @unique
+    profile  String? @default("")
+    location String
+
+    role USER_ROLE_ENUM @default(USER)
+
+    passwordHashed    String
     isAgreeWithTerms  Boolean @default(true)
+    isAccountVerified Boolean @default(false)
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 
+    expiredTokens ExpiredTokens[]
+
+    @@index([email])
+    @@index([role])
+    @@index([isAccountVerified])
     @@map("users")
+}
+
+model OTP {
+    id String @id @default(cuid())
+
+    email     String
+    code      String
+    expiresAt DateTime
+    isRevoked Boolean  @default(false)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([email])
+    @@index([expiresAt])
+    @@index([email, expiresAt])
+    @@map("otps")
+}
+
+model ExpiredTokens {
+    id String @id @default(cuid())
+
+    userId    String
+    user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    token     String
+    expiresAt DateTime
+    isRevoked Boolean       @default(false)
+    tokenType TokenTypeEnum
+    revokedAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([token])
+    @@index([userId])
+    @@index([expiresAt])
+    @@index([token, expiresAt])
+    @@map("expired_tokens")
+}
+
+enum TokenTypeEnum {
+    ACCESS
+    REFRESH
+}
+
+enum USER_ROLE_ENUM {
+    USER
+    SUPER_ADMIN
 }

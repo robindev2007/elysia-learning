@@ -1,0 +1,225 @@
+import env from "@/config/env";
+import httpStatus from "@/constant/httpStatus";
+import AppError from "@/helpers/AppError";
+import { prisma } from "@/lib/db";
+import jwt from "jsonwebtoken";
+
+export interface JwtPayload {
+  userId: string;
+  email: string;
+  iat?: number;
+  exp?: number;
+}
+
+export interface TokenPair {
+  accessToken: string;
+  refreshToken: string;
+}
+
+/**
+ * Generate Access Token (short-lived)
+ */
+export const generateAccessToken = (payload: {
+  userId: string;
+  email: string;
+}): string => {
+  return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
+    expiresIn: env.JWT_ACCESS_EXPIRES_IN,
+  } as jwt.SignOptions);
+};
+
+/**
+ * Generate Refresh Token (long-lived)
+ */
+export const generateRefreshToken = (payload: {
+  userId: string;
+  email: string;
+}): string => {
+  return jwt.sign(payload, env.JWT_REFRESH_SECRET, {
+    expiresIn: env.JWT_REFRESH_EXPIRES_IN,
+  } as jwt.SignOptions);
+};
+
+/**
+ * Generate both Access and Refresh tokens
+ */
+export const generateTokenPair = (payload: {
+  userId: string;
+  email: string;
+}): TokenPair => {
+  return {
+    accessToken: generateAccessToken(payload),
+    refreshToken: generateRefreshToken(payload),
+  };
+};
+
+/**
+ * Verify Access Token
+ */
+export const verifyAccessToken = async (token: string): Promise<JwtPayload> => {
+  try {
+    // Check if token is blacklisted
+    const isBlacklisted = await isTokenBlacklisted(token);
+    if (isBlacklisted) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Token has been revoked. Please login again."
+      );
+    }
+
+    const decoded = jwt.verify(token, env.JWT_ACCESS_SECRET) as JwtPayload;
+    return decoded;
+  } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Access token expired. Please refresh your token."
+      );
+    }
+    if (error instanceof jwt.JsonWebTokenError) {
+      throw new AppError(httpStatus.UNAUTHORIZED, "Invalid access token");
+    }
+    throw error;
+  }
+};
+
+/**
+ * Verify Refresh Token
+ */
+export const verifyRefreshToken = async (
+  token: string
+): Promise<JwtPayload> => {
+  try {
+    // Check if token is blacklisted
+    const isBlacklisted = await isTokenBlacklisted(token);
+    if (isBlacklisted) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Refresh token has been revoked. Please login again.",
+        {
+          signOut: true,
+        }
+      );
+    }
+
+    const decoded = jwt.verify(token, env.JWT_REFRESH_SECRET) as JwtPayload;
+    return decoded;
+  } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Refresh token expired. Please login again."
+      );
+    }
+    if (error instanceof jwt.JsonWebTokenError) {
+      throw new AppError(httpStatus.UNAUTHORIZED, "Invalid refresh token");
+    }
+    throw error;
+  }
+};
+
+/**
+ * Blacklist a token (add to ExpiredTokens table)
+ */
+export const blacklistToken = async (
+  token: string,
+  userId: string,
+  tokenType: "ACCESS" | "REFRESH"
+): Promise<void> => {
+  try {
+    const decoded = jwt.decode(token) as JwtPayload;
+    if (!decoded || !decoded.exp) {
+      throw new AppError(httpStatus.BAD_REQUEST, "Invalid token format");
+    }
+
+    // Add token to blacklist
+    await prisma.expiredTokens.create({
+      data: {
+        userId,
+        token,
+        tokenType,
+        expiresAt: new Date(decoded.exp * 1000),
+        isRevoked: true,
+        revokedAt: new Date(),
+      },
+    });
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    throw new AppError(
+      httpStatus.INTERNAL_SERVER_ERROR,
+      "Failed to blacklist token"
+    );
+  }
+};
+
+/**
+ * Check if token is blacklisted
+ */
+export const isTokenBlacklisted = async (token: string): Promise<boolean> => {
+  const blacklistedToken = await prisma.expiredTokens.findFirst({
+    where: {
+      token,
+      isRevoked: true,
+    },
+  });
+
+  return !!blacklistedToken;
+};
+
+/**
+ * Clean up expired tokens from database (run periodically)
+ */
+export const cleanupExpiredTokens = async (): Promise<void> => {
+  await prisma.expiredTokens.deleteMany({
+    where: {
+      expiresAt: {
+        lt: new Date(),
+      },
+    },
+  });
+};
+
+/**
+ * Revoke all tokens for a user (useful for logout from all devices)
+ */
+export const revokeAllUserTokens = async (userId: string): Promise<void> => {
+  // This would require storing all active tokens
+  // For now, we'll mark all existing tokens as revoked
+  await prisma.expiredTokens.updateMany({
+    where: {
+      userId,
+      isRevoked: false,
+    },
+    data: {
+      isRevoked: true,
+      revokedAt: new Date(),
+    },
+  });
+};
+
+/**
+ * Extract token from Authorization header
+ */
+export const extractTokenFromHeader = (
+  authHeader: string | undefined
+): string | null => {
+  if (!authHeader) return null;
+
+  const parts = authHeader.split(" ");
+  if (parts.length !== 2 || parts[0] !== "Bearer") {
+    return null;
+  }
+
+  return parts[1] || null;
+};
+
+/**
+ * Decode token without verification (for getting user info)
+ */
+export const decodeToken = (token: string): JwtPayload | null => {
+  try {
+    return jwt.decode(token) as JwtPayload;
+  } catch {
+    return null;
+  }
+};
