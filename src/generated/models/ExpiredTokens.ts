@@ -451,10 +451,6 @@ export type EnumTokenTypeEnumFieldUpdateOperationsInput = {
   set?: $Enums.TokenTypeEnum
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ExpiredTokensCreateWithoutUserInput = {
   id?: string
   token: string

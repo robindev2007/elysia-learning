@@ -9,7 +9,7 @@ import type { NextFunction, Request, Response } from "express";
 declare global {
   namespace Express {
     interface Request {
-      user?: {
+      user: {
         userId: string;
         email: string;
         role: string;
@@ -164,7 +164,7 @@ export const attachUser = async (
     try {
       const decoded = await verifyAccessToken(token);
       const user = await prisma.user.findUnique({
-        where: { id: decoded.userId },
+        where: { email: decoded.userId },
         select: {
           id: true,
           email: true,

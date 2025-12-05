@@ -12,6 +12,7 @@
     "@types/compression": "^1.8.1",
     "@types/figlet": "^1.7.0",
     "@types/multer": "^2.0.0",
+    "@types/node-cache": "^4.2.5",
     "prisma": "^7.0.1"
   },
   "peerDependencies": {
@@ -39,8 +40,10 @@
     "express-rate-limit": "^8.2.1",
     "figlet": "^1.9.4",
     "http-status": "^2.1.0",
+    "ioredis": "^5.8.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
+    "node-cache": "^5.1.2",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.11",
     "on-finished": "^2.4.1",

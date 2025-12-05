@@ -74,7 +74,7 @@ const fancyLogger = (options: FancyLoggerOptions = {}) => {
       }
 
       console.log(
-        chalk.gray(`[ ${endTime} ]`) +
+        chalk.gray(`[${endTime}]`) +
           statusType +
           chalk.white(`Request ${statusText} `) +
           chalk.gray(`[`) +

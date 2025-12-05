@@ -11,6 +11,13 @@ export interface JwtPayload {
   exp?: number;
 }
 
+export interface PasswordResetPayload {
+  email: string;
+  purpose: "password-reset";
+  iat?: number;
+  exp?: number;
+}
+
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
@@ -124,7 +131,7 @@ export const verifyRefreshToken = async (
 export const blacklistToken = async (
   token: string,
   userId: string,
-  tokenType: "ACCESS" | "REFRESH"
+  tokenType: "ACCESS" | "REFRESH" | "PASSWORD_RESET"
 ): Promise<void> => {
   try {
     const decoded = jwt.decode(token) as JwtPayload;
@@ -211,6 +218,81 @@ export const extractTokenFromHeader = (
   }
 
   return parts[1] || null;
+};
+
+/**
+ * Generate Password Reset Token (short-lived, 15 minutes)
+ */
+export const generatePasswordResetToken = (
+  email: string,
+  id: string
+): string => {
+  return jwt.sign(
+    {
+      userId: id,
+      email,
+      purpose: "password-reset",
+    },
+    env.JWT_ACCESS_SECRET,
+    {
+      expiresIn: "15m", // 15 minutes for password reset
+    } as jwt.SignOptions
+  );
+};
+
+/**
+ * Verify Password Reset Token
+ */
+export const verifyPasswordResetToken = async (
+  token: string
+): Promise<PasswordResetPayload> => {
+  try {
+    const decoded = jwt.verify(
+      token,
+      env.JWT_ACCESS_SECRET
+    ) as PasswordResetPayload;
+
+    if (decoded.purpose !== "password-reset") {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Invalid token type. This token cannot be used for password reset."
+      );
+    }
+
+    // Check if token has been revoked
+    const isRevoked = await isTokenBlacklisted(token);
+    if (isRevoked) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Oops! This OTP has already been used."
+      );
+    }
+
+    return decoded;
+  } catch (error: any) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+
+    if (error.name === "TokenExpiredError") {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Password reset token has expired. Please request a new one."
+      );
+    }
+
+    if (error.name === "JsonWebTokenError") {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "Invalid password reset token"
+      );
+    }
+
+    throw new AppError(
+      httpStatus.UNAUTHORIZED,
+      "Failed to verify password reset token"
+    );
+  }
 };
 
 /**

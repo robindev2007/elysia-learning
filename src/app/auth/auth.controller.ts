@@ -108,15 +108,7 @@ const logoutAllDevices = handleController(async (req, res) => {
  * Change password
  */
 const changePassword = handleController(async (req, res) => {
-  if (!req.user) {
-    return sendResponse(res, {
-      statusCode: httpStatus.UNAUTHORIZED,
-      success: false,
-      message: "Authentication required",
-    });
-  }
-
-  await AuthService.changePassword(req.user.userId, req.body);
+  await AuthService.changePassword(req.user!.userId, req.body);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
@@ -140,7 +132,7 @@ const resendOTP = handleController(async (req, res) => {
 });
 
 /**
- * Forgot password - send OTP
+ * Request password reset (sends OTP)
  */
 const forgotPassword = handleController(async (req, res) => {
   const result = await AuthService.forgotPassword(req.body.email);
@@ -148,21 +140,40 @@ const forgotPassword = handleController(async (req, res) => {
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
-    message:
-      "If an account exists with this email, a password reset code has been sent.",
-    ...(result && { data: result }),
+    message: "Password reset OTP sent successfully. Please check your email.",
+    data: result,
   });
 });
 
 /**
- * Reset password with OTP
+ * Verify forgot password OTP and get reset token
+ */
+const verifyForgotPasswordOTP = handleController(async (req, res) => {
+  const result = await AuthService.verifyForgotPasswordOTP(req.body);
+
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "OTP verified successfully.",
+    data: result,
+  });
+});
+
+/**
+ * Reset password with reset token
  */
 const resetPassword = handleController(async (req, res) => {
-  await AuthService.resetPassword(
-    req.body.email,
-    req.body.otp,
-    req.body.newPassword
-  );
+  const token = extractTokenFromHeader(req.headers.authorization);
+
+  if (!token) {
+    return sendResponse(res, {
+      statusCode: httpStatus.UNAUTHORIZED,
+      success: false,
+      message: "Password reset token is required",
+    });
+  }
+
+  await AuthService.resetPassword(token, req.body);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
@@ -202,6 +213,7 @@ export const AuthController = {
   changePassword,
   resendOTP,
   forgotPassword,
+  verifyForgotPasswordOTP,
   resetPassword,
   getProfile,
 };

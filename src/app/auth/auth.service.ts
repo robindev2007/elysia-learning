@@ -1,5 +1,6 @@
 import env from "@/config/env";
 import httpStatus from "@/constant/httpStatus";
+import { USER_ROLE_ENUM } from "@/generated/enums";
 import AppError from "@/helpers/AppError";
 import { insecurePrisma, prisma } from "@/lib/db";
 import {
@@ -11,7 +12,9 @@ import {
 } from "@/services/email";
 import {
   blacklistToken,
+  generatePasswordResetToken,
   generateTokenPair,
+  verifyPasswordResetToken,
   verifyRefreshToken,
   type TokenPair,
 } from "@/utils/jwt";
@@ -21,8 +24,10 @@ import type {
   ChangePasswordInput,
   LoginInput,
   RefreshTokenInput,
+  ResetPasswordInput,
   SignUpInput,
   VerifyEmailInput,
+  VerifyForgotPasswordOTPInput,
 } from "./auth.validation";
 
 /**
@@ -80,6 +85,9 @@ const signUp = async (payload: SignUpInput) => {
       location: payload.location,
       isAgreeWithTerms: payload.isAgreeWithTerms,
       passwordHashed: hashedPassword,
+      role: payload.isBusinessAccount
+        ? USER_ROLE_ENUM.BUSINESS_OWNER
+        : USER_ROLE_ENUM.USER,
     },
   });
 
@@ -403,15 +411,16 @@ const resendOTP = async (email: string): Promise<{ otp?: string } | void> => {
 /**
  * Request password reset
  */
-const forgotPassword = async (
-  email: string
-): Promise<{ otp?: string } | void> => {
+const forgotPassword = async (email: string) => {
   const user = await prisma.user.findUnique({
     where: { email },
   });
 
   if (!user) {
     // Don't reveal if user exists or not for security
+    if (env.isDevelopment) {
+      return { devData: "User doesn't exist with this email" };
+    }
     return;
   }
 
@@ -428,22 +437,24 @@ const forgotPassword = async (
   });
 
   // Send password reset OTP email
-  await sendPasswordResetOTP(email, user.name, otp);
+  sendPasswordResetOTP(email, user.name, otp);
 
   // Return OTP in dev mode
   if (env.isDevelopment) {
     return { otp };
   }
+  return;
 };
 
 /**
- * Reset password with OTP
+ * Verify forgot password OTP and return reset token
  */
-const resetPassword = async (
-  email: string,
-  otp: string,
-  newPassword: string
-): Promise<void> => {
+const verifyForgotPasswordOTP = async (
+  payload: VerifyForgotPasswordOTPInput
+) => {
+  const { email, otp } = payload;
+
+  // Find and verify OTP
   const otpRecord = await prisma.oTP.findFirst({
     where: {
       email,
@@ -465,6 +476,7 @@ const resetPassword = async (
     );
   }
 
+  // Verify user exists
   const user = await prisma.user.findUnique({
     where: { email },
   });
@@ -473,8 +485,45 @@ const resetPassword = async (
     throw new AppError(httpStatus.NOT_FOUND, "User not found");
   }
 
+  // Revoke the used OTP
+  await prisma.oTP.update({
+    where: { id: otpRecord.id },
+    data: { isRevoked: true },
+  });
+
+  // Generate password reset token (15 minutes validity)
+  const resetToken = generatePasswordResetToken(email, user.id);
+
+  return {
+    resetToken,
+    message:
+      "OTP verified successfully. Use the reset token to change your password.",
+  };
+};
+
+/**
+ * Reset password with reset token
+ */
+const resetPassword = async (
+  resetToken: string,
+  payload: ResetPasswordInput
+): Promise<void> => {
+  // Verify reset token (checks expiry, purpose, and if revoked)
+  const decoded = await verifyPasswordResetToken(resetToken);
+
+  const user = await prisma.user.findUnique({
+    where: { email: decoded.email },
+  });
+
+  if (!user) {
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
+  }
+
   // Hash new password
-  const hashedPassword = await bcrypt.hash(newPassword, env.BCRYPT_SALT_ROUNDS);
+  const hashedPassword = await bcrypt.hash(
+    payload.newPassword,
+    env.BCRYPT_SALT_ROUNDS
+  );
 
   // Update password
   await prisma.user.update({
@@ -482,16 +531,13 @@ const resetPassword = async (
     data: { passwordHashed: hashedPassword },
   });
 
-  // Revoke the used OTP
-  await prisma.oTP.update({
-    where: { id: otpRecord.id },
-    data: { isRevoked: true },
-  });
+  // Revoke the reset token to prevent reuse
+  await blacklistToken(resetToken, user.id, "PASSWORD_RESET");
 
   // Send password reset success email
-  await sendPasswordResetSuccess(user.email, user.name);
+  sendPasswordResetSuccess(user.email, user.name);
 
-  // Revoke all tokens
+  // Revoke all user sessions
   await logoutAllDevices(user.id);
 };
 
@@ -505,5 +551,6 @@ export const AuthService = {
   changePassword,
   resendOTP,
   forgotPassword,
+  verifyForgotPasswordOTP,
   resetPassword,
 };

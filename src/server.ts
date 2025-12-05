@@ -2,6 +2,7 @@ import chalk from "chalk";
 import os from "os";
 import app from "./app";
 import env from "./config/env";
+import { seedSuperAdmin } from "./lib/db/seedAdmin";
 import { logger } from "./utils/logger";
 import { startTokenCleanupJob } from "./utils/tokenCleanup";
 
@@ -34,9 +35,13 @@ export const startUpLogger = async () => {
 };
 
 async function main() {
+  // Seed super admin on startup
+
   const server = app.listen(port, () => {
     startUpLogger();
   });
+
+  seedSuperAdmin();
 
   // Start token cleanup job
   const cleanupJob = startTokenCleanupJob();

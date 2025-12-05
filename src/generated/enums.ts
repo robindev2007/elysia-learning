@@ -11,7 +11,8 @@
 
 export const TokenTypeEnum = {
   ACCESS: 'ACCESS',
-  REFRESH: 'REFRESH'
+  REFRESH: 'REFRESH',
+  PASSWORD_RESET: 'PASSWORD_RESET'
 } as const
 
 export type TokenTypeEnum = (typeof TokenTypeEnum)[keyof typeof TokenTypeEnum]
@@ -19,6 +20,7 @@ export type TokenTypeEnum = (typeof TokenTypeEnum)[keyof typeof TokenTypeEnum]
 
 export const USER_ROLE_ENUM = {
   USER: 'USER',
+  BUSINESS_OWNER: 'BUSINESS_OWNER',
   SUPER_ADMIN: 'SUPER_ADMIN'
 } as const
 

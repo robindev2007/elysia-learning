@@ -1,4 +1,5 @@
 import { Response } from "express";
+import type { PaginationMeta } from "./pagination";
 
 /** Pagination/meta info */
 export type TMeta = {
@@ -13,7 +14,7 @@ export type TResponse<T> = {
   statusCode: number;
   success?: boolean; // auto-inferred if not provided
   message?: string;
-  meta?: TMeta;
+  meta?: TMeta | PaginationMeta;
   data?: T | null;
 };
 
@@ -45,6 +46,7 @@ const sendResponse = <T extends Record<string, any>>(
   }
 
   if (message) jsonResponse.message = message;
+  if (response.meta) jsonResponse.meta = response.meta;
 
   return res.status(statusCode).json(jsonResponse);
 };

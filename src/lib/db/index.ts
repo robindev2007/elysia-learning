@@ -1,9 +1,8 @@
 import { PrismaClient } from "@/generated/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { pool } from "./pool";
 
-// Use connection pool for better performance
-const adapter = new PrismaPg(pool);
+const connectionString = `${process.env.DATABASE_URL}`;
+const adapter = new PrismaPg({ connectionString });
 
 export const prisma = new PrismaClient({
   adapter,

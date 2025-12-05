@@ -6,6 +6,11 @@ model User {
     profile  String? @default("")
     location String
 
+    // for business owner
+    phone       String?
+    dateOfBirth DateTime?
+    companyName String?
+
     role USER_ROLE_ENUM @default(USER)
 
     passwordHashed    String
@@ -64,9 +69,11 @@ model ExpiredTokens {
 enum TokenTypeEnum {
     ACCESS
     REFRESH
+    PASSWORD_RESET
 }
 
 enum USER_ROLE_ENUM {
     USER
+    BUSINESS_OWNER
     SUPER_ADMIN
 }

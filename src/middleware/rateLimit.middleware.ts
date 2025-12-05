@@ -92,7 +92,7 @@ export const authRateLimit = rateLimit({
  */
 export const otpRateLimit = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
-  max: 3, // 3 requests per window
+  max: 8, // 3 requests per window
   message:
     "Too many OTP requests. Please wait 5 minutes before requesting again.",
   standardHeaders: true,

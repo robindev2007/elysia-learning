@@ -32,6 +32,8 @@ const EnvSchema = z.object({
   BASE_URL_SERVER_DEV: z.string().url(),
   BASE_URL_CLIENT: z.string().url(),
   BASE_URL_SERVER: z.string().url(),
+
+  REDIS_URL: z.string().optional(),
 });
 
 // ---------------- TYPE FOR PARSED ENV ----------------

@@ -30,6 +30,9 @@ export type UserMinAggregateOutputType = {
   email: string | null
   profile: string | null
   location: string | null
+  phone: string | null
+  dateOfBirth: Date | null
+  companyName: string | null
   role: $Enums.USER_ROLE_ENUM | null
   passwordHashed: string | null
   isAgreeWithTerms: boolean | null
@@ -44,6 +47,9 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   profile: string | null
   location: string | null
+  phone: string | null
+  dateOfBirth: Date | null
+  companyName: string | null
   role: $Enums.USER_ROLE_ENUM | null
   passwordHashed: string | null
   isAgreeWithTerms: boolean | null
@@ -58,6 +64,9 @@ export type UserCountAggregateOutputType = {
   email: number
   profile: number
   location: number
+  phone: number
+  dateOfBirth: number
+  companyName: number
   role: number
   passwordHashed: number
   isAgreeWithTerms: number
@@ -74,6 +83,9 @@ export type UserMinAggregateInputType = {
   email?: true
   profile?: true
   location?: true
+  phone?: true
+  dateOfBirth?: true
+  companyName?: true
   role?: true
   passwordHashed?: true
   isAgreeWithTerms?: true
@@ -88,6 +100,9 @@ export type UserMaxAggregateInputType = {
   email?: true
   profile?: true
   location?: true
+  phone?: true
+  dateOfBirth?: true
+  companyName?: true
   role?: true
   passwordHashed?: true
   isAgreeWithTerms?: true
@@ -102,6 +117,9 @@ export type UserCountAggregateInputType = {
   email?: true
   profile?: true
   location?: true
+  phone?: true
+  dateOfBirth?: true
+  companyName?: true
   role?: true
   passwordHashed?: true
   isAgreeWithTerms?: true
@@ -189,6 +207,9 @@ export type UserGroupByOutputType = {
   email: string
   profile: string | null
   location: string
+  phone: string | null
+  dateOfBirth: Date | null
+  companyName: string | null
   role: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms: boolean
@@ -224,6 +245,9 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   profile?: Prisma.StringNullableFilter<"User"> | string | null
   location?: Prisma.StringFilter<"User"> | string
+  phone?: Prisma.StringNullableFilter<"User"> | string | null
+  dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  companyName?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFilter<"User"> | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFilter<"User"> | string
   isAgreeWithTerms?: Prisma.BoolFilter<"User"> | boolean
@@ -239,6 +263,9 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   profile?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   passwordHashed?: Prisma.SortOrder
   isAgreeWithTerms?: Prisma.SortOrder
@@ -257,6 +284,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   profile?: Prisma.StringNullableFilter<"User"> | string | null
   location?: Prisma.StringFilter<"User"> | string
+  phone?: Prisma.StringNullableFilter<"User"> | string | null
+  dateOfBirth?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  companyName?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFilter<"User"> | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFilter<"User"> | string
   isAgreeWithTerms?: Prisma.BoolFilter<"User"> | boolean
@@ -272,6 +302,9 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   profile?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
+  companyName?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   passwordHashed?: Prisma.SortOrder
   isAgreeWithTerms?: Prisma.SortOrder
@@ -292,6 +325,9 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   profile?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   location?: Prisma.StringWithAggregatesFilter<"User"> | string
+  phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  companyName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMWithAggregatesFilter<"User"> | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringWithAggregatesFilter<"User"> | string
   isAgreeWithTerms?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -306,6 +342,9 @@ export type UserCreateInput = {
   email: string
   profile?: string | null
   location: string
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  companyName?: string | null
   role?: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms?: boolean
@@ -321,6 +360,9 @@ export type UserUncheckedCreateInput = {
   email: string
   profile?: string | null
   location: string
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  companyName?: string | null
   role?: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms?: boolean
@@ -336,6 +378,9 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -351,6 +396,9 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -366,6 +414,9 @@ export type UserCreateManyInput = {
   email: string
   profile?: string | null
   location: string
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  companyName?: string | null
   role?: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms?: boolean
@@ -380,6 +431,9 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -394,6 +448,9 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -408,6 +465,9 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   profile?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  dateOfBirth?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
   role?: Prisma.SortOrder
   passwordHashed?: Prisma.SortOrder
   isAgreeWithTerms?: Prisma.SortOrder
@@ -422,6 +482,9 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   profile?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  dateOfBirth?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
   role?: Prisma.SortOrder
   passwordHashed?: Prisma.SortOrder
   isAgreeWithTerms?: Prisma.SortOrder
@@ -436,6 +499,9 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   profile?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  dateOfBirth?: Prisma.SortOrder
+  companyName?: Prisma.SortOrder
   role?: Prisma.SortOrder
   passwordHashed?: Prisma.SortOrder
   isAgreeWithTerms?: Prisma.SortOrder
@@ -455,6 +521,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type EnumUSER_ROLE_ENUMFieldUpdateOperationsInput = {
@@ -489,6 +559,9 @@ export type UserCreateWithoutExpiredTokensInput = {
   email: string
   profile?: string | null
   location: string
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  companyName?: string | null
   role?: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms?: boolean
@@ -503,6 +576,9 @@ export type UserUncheckedCreateWithoutExpiredTokensInput = {
   email: string
   profile?: string | null
   location: string
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  companyName?: string | null
   role?: $Enums.USER_ROLE_ENUM
   passwordHashed: string
   isAgreeWithTerms?: boolean
@@ -533,6 +609,9 @@ export type UserUpdateWithoutExpiredTokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -547,6 +626,9 @@ export type UserUncheckedUpdateWithoutExpiredTokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   profile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUSER_ROLE_ENUMFieldUpdateOperationsInput | $Enums.USER_ROLE_ENUM
   passwordHashed?: Prisma.StringFieldUpdateOperationsInput | string
   isAgreeWithTerms?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -592,6 +674,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   profile?: boolean
   location?: boolean
+  phone?: boolean
+  dateOfBirth?: boolean
+  companyName?: boolean
   role?: boolean
   passwordHashed?: boolean
   isAgreeWithTerms?: boolean
@@ -608,6 +693,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   profile?: boolean
   location?: boolean
+  phone?: boolean
+  dateOfBirth?: boolean
+  companyName?: boolean
   role?: boolean
   passwordHashed?: boolean
   isAgreeWithTerms?: boolean
@@ -622,6 +710,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   profile?: boolean
   location?: boolean
+  phone?: boolean
+  dateOfBirth?: boolean
+  companyName?: boolean
   role?: boolean
   passwordHashed?: boolean
   isAgreeWithTerms?: boolean
@@ -636,6 +727,9 @@ export type UserSelectScalar = {
   email?: boolean
   profile?: boolean
   location?: boolean
+  phone?: boolean
+  dateOfBirth?: boolean
+  companyName?: boolean
   role?: boolean
   passwordHashed?: boolean
   isAgreeWithTerms?: boolean
@@ -644,7 +738,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "profile" | "location" | "role" | "passwordHashed" | "isAgreeWithTerms" | "isAccountVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "profile" | "location" | "phone" | "dateOfBirth" | "companyName" | "role" | "passwordHashed" | "isAgreeWithTerms" | "isAccountVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   expiredTokens?: boolean | Prisma.User$expiredTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -663,6 +757,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     profile: string | null
     location: string
+    phone: string | null
+    dateOfBirth: Date | null
+    companyName: string | null
     role: $Enums.USER_ROLE_ENUM
     passwordHashed: string
     isAgreeWithTerms: boolean
@@ -1098,6 +1195,9 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly profile: Prisma.FieldRef<"User", 'String'>
   readonly location: Prisma.FieldRef<"User", 'String'>
+  readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly dateOfBirth: Prisma.FieldRef<"User", 'DateTime'>
+  readonly companyName: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'USER_ROLE_ENUM'>
   readonly passwordHashed: Prisma.FieldRef<"User", 'String'>
   readonly isAgreeWithTerms: Prisma.FieldRef<"User", 'Boolean'>

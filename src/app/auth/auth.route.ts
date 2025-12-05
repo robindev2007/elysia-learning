@@ -56,6 +56,13 @@ router.post(
 );
 
 router.post(
+  "/verify-forgot-password-otp",
+  otpRateLimit,
+  validateRequest(AuthValidation.verifyForgotPasswordOTPSchema),
+  AuthController.verifyForgotPasswordOTP
+);
+
+router.post(
   "/reset-password",
   passwordRateLimit,
   validateRequest(AuthValidation.resetPasswordSchema),
