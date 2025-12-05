@@ -24,6 +24,16 @@ router.get(
   UsersController.getAllUsers
 );
 
+// ============================================================
+// AUTHENTICATED USER ROUTES
+// ============================================================
+
+/**
+ * Get current user profile
+ * GET /users/me
+ */
+router.get("/me", apiRateLimit, authorize("LOGGED_IN"), UsersController.getMe);
+
 /**
  * Get user by ID
  * GET /users/:id
@@ -35,16 +45,6 @@ router.get(
   validateRequest(UsersValidation.getUserByIdSchema),
   UsersController.getUserById
 );
-
-// ============================================================
-// AUTHENTICATED USER ROUTES
-// ============================================================
-
-/**
- * Get current user profile
- * GET /users/me
- */
-router.get("/me", apiRateLimit, authorize("LOGGED_IN"), UsersController.getMe);
 
 /**
  * Update current user profile

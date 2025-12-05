@@ -87,13 +87,7 @@ const logout = handleController(async (req, res) => {
  * Logout from all devices
  */
 const logoutAllDevices = handleController(async (req, res) => {
-  if (!req.user) {
-    return sendResponse(res, {
-      statusCode: httpStatus.UNAUTHORIZED,
-      success: false,
-      message: "Authentication required",
-    });
-  }
+  console.log(req.user);
 
   await AuthService.logoutAllDevices(req.user.userId);
 

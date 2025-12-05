@@ -36,6 +36,7 @@ const getUserById = handleController(async (req, res) => {
  * Get current user profile
  */
 const getMe = handleController(async (req, res) => {
+  console.log({ asdasd: req.user });
   const user = await UsersService.getMe(req.user.userId);
 
   sendResponse(res, {

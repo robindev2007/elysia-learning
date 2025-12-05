@@ -22,6 +22,8 @@ model User {
 
     expiredTokens ExpiredTokens[]
 
+    businessProfile Business?
+
     @@index([email])
     @@index([role])
     @@index([isAccountVerified])

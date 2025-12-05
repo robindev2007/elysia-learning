@@ -3,6 +3,7 @@ import compression from "compression";
 import cookieParser from "cookie-parser";
 import express from "express";
 import env from "./config/env";
+import httpStatus from "./constant/httpStatus";
 import { attachUser } from "./middleware/auth.middleware";
 import errorMiddleware from "./middleware/error.middleware";
 import fancyLogger from "./middleware/logger.middleware";
@@ -44,9 +45,24 @@ app.get("/", async (req, res) => {
     message: "Welcome to the LIPBROW_LASH API",
   });
 });
+
 app.use("/api/v1", routes);
 
-// 6. Error handler (always last)
+// 6. Handle unhandled routes (404)
+app.use((req, res) => {
+  res.status(httpStatus.NOT_FOUND).json({
+    success: false,
+    statusCode: httpStatus.NOT_FOUND,
+    message: "The requested resource was not found on this server.",
+    data: {
+      path: req.originalUrl,
+      fullPath: req.protocol + "://" + req.get("host") + req.originalUrl,
+      method: req.method,
+    },
+  });
+});
+
+// 7. Error handler (always last)
 app.use(errorMiddleware);
 
 export default app;

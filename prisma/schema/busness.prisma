@@ -1,0 +1,21 @@
+model Business {
+    id String @id @default(cuid())
+
+    userId String @unique
+    user   User   @relation(fields: [userId], references: [id])
+
+    businessName     String
+    businessCategory BusinessCategoryEnum
+    businessEmail    String               @unique
+    businessPhone    String
+    businessAddress  String
+    createdAt        DateTime             @default(now())
+    updatedAt        DateTime             @updatedAt
+
+    @@map("businesses")
+}
+
+enum BusinessCategoryEnum {
+    RETAIL
+    SERVICE
+}
